@@ -3,159 +3,213 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Piezas Mitsubishi 4D32 / 4M40</title>
+    <title>Repuestos Mitsubishi 4D32 / 4M40</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
-                    colors: { mits: { red: '#E60012', green: '#25D366' } }
+                    fontFamily: { sans:['Space Grotesk','sans-serif'], mono:['JetBrains Mono','monospace'] },
+                    colors: { accent:'#f97316', accentDark:'#ea580c', ws:'#25D366', wsDark:'#1da851' }
                 }
             }
         }
     </script>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #fff; }
-        @keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
-        @keyframes pulseGreen { 0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5)} 50%{box-shadow:0 0 0 14px rgba(37,211,102,0)} }
-        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
-        .shimmer-text { background:linear-gradient(90deg,#E60012,#ff4d5a,#E60012,#ff4d5a,#E60012); background-size:200% auto; -webkit-background-clip:text; -webkit-text-fill-color:transparent; animation:shimmer 3s linear infinite; }
-        .ws-float { animation:pulseGreen 2s infinite, float 3s ease-in-out infinite; }
-        .part-card { opacity:0; transform:translateY(12px); transition:all .3s cubic-bezier(.16,1,.3,1); }
-        .part-card.vis { opacity:1; transform:translateY(0); }
-        .part-card:hover { transform:translateY(-4px); box-shadow:0 16px 32px -8px rgba(230,0,18,.12); border-color:rgba(230,0,18,.3); }
-        .part-card:hover .cicon { transform:scale(1.1); }
-        .part-card:hover .wsb { background:#25D366; border-color:#25D366; }
-        .cicon { transition:transform .4s cubic-bezier(.16,1,.3,1); }
-        .wsb { transition:all .2s ease; }
-        .wsb:active { transform:scale(.93); }
-        .tab-btn { position:relative; transition:all .3s ease; }
-        .tab-btn::after { content:''; position:absolute; bottom:0; left:50%; width:0; height:2px; background:#E60012; transition:all .3s ease; transform:translateX(-50%); border-radius:2px 2px 0 0; }
-        .tab-btn.active { color:#fff; background:rgba(230,0,18,.1); }
-        .tab-btn.active::after { width:60%; }
-        .sf { transition:width 1s cubic-bezier(.16,1,.3,1); }
-        .m4d { background:linear-gradient(135deg,rgba(230,0,18,.1),rgba(230,0,18,.03)); }
-        .m4m { background:linear-gradient(135deg,rgba(59,130,246,.1),rgba(59,130,246,.03)); }
-        .si:focus { border-color:rgba(230,0,18,.5); box-shadow:0 0 0 3px rgba(230,0,18,.1); }
-        ::-webkit-scrollbar { width:5px } ::-webkit-scrollbar-track { background:#0a0a0a } ::-webkit-scrollbar-thumb { background:#333; border-radius:3px }
-        @media print { .no-print{display:none!important} body{background:#fff;color:#000} }
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Space Grotesk',sans-serif;background:#fafaf9;color:#1c1917}
+
+        @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+        @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.4}}
+        @keyframes slideR{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+
+        .marquee-track{animation:marquee 20s linear infinite}
+        .fade-up{opacity:0;animation:fadeUp .6s ease forwards}
+        .d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.4s}
+
+        .card{transition:all .3s ease;border:1.5px solid #e7e5e4}
+        .card:hover{border-color:#f97316;transform:translateY(-3px);box-shadow:0 12px 32px -8px rgba(0,0,0,.1)}
+        .card:hover .card-code{color:#f97316}
+        .card:hover .card-ws{background:#25D366;border-color:#25D366;color:#fff}
+
+        .card-code{transition:color .2s}
+        .card-ws{transition:all .2s}
+        .card-ws:active{transform:scale(.92)}
+
+        .motor-chip{transition:all .25s;cursor:pointer}
+        .motor-chip.active{background:#1c1917;color:#fff}
+        .motor-chip:not(.active):hover{background:#f5f5f4}
+
+        .sf{transition:width 1s ease}
+        .ws-btn-main{transition:all .2s}
+        .ws-btn-main:hover{background:#1da851;transform:scale(1.03)}
+        .ws-btn-main:active{transform:scale(.97)}
+
+        .search-box:focus-within{border-color:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.1)}
+
+        .part-card{opacity:0;transform:translateY(15px);transition:all .35s ease}
+        .part-card.vis{opacity:1;transform:translateY(0)}
+
+        .modal-bg{opacity:0;pointer-events:none;transition:opacity .25s}
+        .modal-bg.open{opacity:1;pointer-events:auto}
+        .modal-box{transform:translateY(30px) scale(.97);transition:all .3s cubic-bezier(.16,1,.3,1)}
+        .modal-bg.open .modal-box{transform:translateY(0) scale(1)}
+
+        ::-webkit-scrollbar{width:5px}
+        ::-webkit-scrollbar-track{background:transparent}
+        ::-webkit-scrollbar-thumb{background:#d6d3d1;border-radius:3px}
+        @media print{.no-print{display:none!important}}
     </style>
 </head>
-<body>
+<body class="min-h-screen">
+
+<!-- MARQUEE TOP -->
+<div class="bg-stone-900 text-white py-1.5 overflow-hidden no-print">
+    <div class="flex whitespace-nowrap marquee-track" style="width:max-content">
+        <span class="text-[10px] font-semibold tracking-widest uppercase mx-8">⚡ Stock disponible</span>
+        <span class="text-[10px] font-semibold tracking-widest uppercase mx-8">📦 Envíos a todo el país</span>
+        <span class="text-[10px] font-semibold tracking-widest uppercase mx-8">💬 Consulta por WhatsApp</span>
+        <span class="text-[10px] font-semibold tracking-widest uppercase mx-8">🔧 Motores 4D32 / 4M40</span>
+        <span class="text-[10px] font-semibold tracking-widest uppercase mx-8">💰 Precios desde $10 USD</span>
+        <span class="text-[10px] font-semibold tracking-widest uppercase mx-8">⚡ Stock disponible</span>
+        <span class="text-[10px] font-semibold tracking-widest uppercase mx-8">📦 Envíos a todo el país</span>
+        <span class="text-[10px] font-semibold tracking-widest uppercase mx-8">💬 Consulta por WhatsApp</span>
+        <span class="text-[10px] font-semibold tracking-widest uppercase mx-8">🔧 Motores 4D32 / 4M40</span>
+        <span class="text-[10px] font-semibold tracking-widest uppercase mx-8">💰 Precios desde $10 USD</span>
+    </div>
+</div>
 
 <!-- NAV -->
-<nav class="fixed top-0 w-full z-50 no-print" style="backdrop-filter:blur(14px);background:rgba(10,10,10,.88);border-bottom:1px solid rgba(255,255,255,.06);">
-    <div class="max-w-7xl mx-auto px-4 md:px-6 h-12 flex items-center justify-between">
+<nav class="sticky top-0 z-50 bg-white/90 no-print" style="backdrop-filter:blur(12px);border-bottom:1px solid #e7e5e4;">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 h-12 flex items-center justify-between">
         <div class="flex items-center gap-2">
-            <div class="w-7 h-7 rounded-md flex items-center justify-center" style="background:linear-gradient(135deg,#E60012,#ff1a30);">
+            <div class="w-7 h-7 bg-stone-900 rounded-md flex items-center justify-center">
                 <span class="iconify text-white text-sm" data-icon="mdi:engine"></span>
             </div>
-            <span class="font-bold text-xs tracking-wide hidden sm:block">MITSUBISHI PARTS</span>
+            <span class="font-bold text-xs tracking-tight text-stone-900">MITSUBISHI<span class="text-stone-400 font-normal ml-1">PARTS</span></span>
         </div>
-        <div class="flex items-center gap-2">
-            <button onclick="toggleSearch()" class="w-8 h-8 rounded-md bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors">
-                <span class="iconify text-gray-400 text-base" data-icon="mdi:magnify"></span>
-            </button>
-            <a href="https://wa.me/5352791890?text=Hola%2C%20necesito%20informaci%C3%B3n%20sobre%20piezas%20Mitsubishi" target="_blank"
-                class="flex items-center gap-1.5 bg-mits-green hover:bg-green-600 text-white text-[11px] font-bold tracking-wide px-3 py-1.5 rounded-md transition-colors">
-                <span class="iconify text-sm" data-icon="mdi:whatsapp"></span>
-                <span class="hidden sm:inline">Consultar</span>
-            </a>
-        </div>
-    </div>
-    <div id="searchBar" class="hidden border-t border-white/5">
-        <div class="max-w-7xl mx-auto px-4 md:px-6 py-2">
-            <input type="text" id="searchInput" placeholder="Buscar código, descripción, motor..." oninput="filterParts()"
-                class="si w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-xs placeholder-gray-600 focus:outline-none transition-all">
-        </div>
+        <a href="https://wa.me/5352791890?text=Hola%2C%20necesito%20informaci%C3%B3n%20sobre%20piezas%20Mitsubishi" target="_blank"
+            class="ws-btn-main flex items-center gap-1.5 bg-ws text-white text-[11px] font-bold px-3.5 py-1.5 rounded-full">
+            <span class="iconify text-sm" data-icon="mdi:whatsapp"></span>
+            <span class="hidden sm:inline">+53 5279 1890</span>
+        </a>
     </div>
 </nav>
 
-<!-- HERO MINI -->
-<section class="pt-14 pb-6 relative overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-b from-mits-red/5 via-transparent to-transparent"></div>
-    <div class="max-w-7xl mx-auto px-4 md:px-6 relative z-10">
-        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-            <div>
-                <h1 class="text-2xl md:text-4xl font-black leading-[.9] tracking-tight mb-2">
-                    Catálogo <span class="shimmer-text">Mitsubishi</span>
+<!-- HERO -->
+<section class="bg-white border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 py-10 md:py-16">
+        <div class="grid md:grid-cols-5 gap-8 md:gap-12 items-center">
+            <div class="md:col-span-3">
+                <div class="fade-up flex items-center gap-2 mb-4">
+                    <span class="w-1.5 h-1.5 bg-ws rounded-full" style="animation:pulseDot 1.5s infinite"></span>
+                    <span class="text-[10px] font-bold text-stone-500 tracking-[.2em] uppercase">Disponible en stock</span>
+                </div>
+                <h1 class="fade-up d1 text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[.92] text-stone-900 mb-4">
+                    Repuestos<br>
+                    <span class="text-accent">Mitsubishi</span><br>
+                    <span class="text-stone-400 font-light text-2xl md:text-4xl lg:text-5xl">4D32 · 4M40</span>
                 </h1>
-                <p class="text-gray-500 text-xs md:text-sm max-w-md">Repuestos 4D30/4D32 y 4M40. Toca cualquier pieza y consulta por WhatsApp.</p>
+                <p class="fade-up d2 text-stone-500 text-sm leading-relaxed max-w-md mb-6">
+                    Metales de biela y bancada, pistones, aros, camisas y bujías de precalentamiento. Precios desde <strong class="text-stone-700">$10.00 USD</strong>.
+                </p>
+                <div class="fade-up d3 flex flex-wrap gap-2">
+                    <a href="https://wa.me/5352791890?text=Hola%2C%20necesito%20informaci%C3%B3n%20sobre%20piezas%20Mitsubishi" target="_blank"
+                        class="ws-btn-main inline-flex items-center gap-2 bg-ws text-white text-xs font-bold px-5 py-2.5 rounded-full">
+                        <span class="iconify text-base" data-icon="mdi:whatsapp"></span>
+                        Consultar ahora
+                    </a>
+                    <button onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})"
+                        class="inline-flex items-center gap-2 bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold px-5 py-2.5 rounded-full transition-colors">
+                        Ver catálogo
+                        <span class="iconify text-sm" data-icon="mdi:arrow-down"></span>
+                    </button>
+                </div>
             </div>
-            <div class="flex gap-2">
-                <div class="bg-white/5 border border-white/8 rounded-xl px-3.5 py-2 text-center">
-                    <div class="text-lg font-black leading-none">10</div>
-                    <div class="text-gray-600 text-[9px] font-bold tracking-wider uppercase mt-0.5">Códigos</div>
-                </div>
-                <div class="bg-white/5 border border-white/8 rounded-xl px-3.5 py-2 text-center">
-                    <div class="text-lg font-black text-mits-green leading-none">1,084</div>
-                    <div class="text-gray-600 text-[9px] font-bold tracking-wider uppercase mt-0.5">Unidades</div>
-                </div>
-                <div class="bg-white/5 border border-white/8 rounded-xl px-3.5 py-2 text-center">
-                    <div class="text-lg font-black leading-none">$10</div>
-                    <div class="text-gray-600 text-[9px] font-bold tracking-wider uppercase mt-0.5">Desde</div>
+            <div class="md:col-span-2 fade-up d4">
+                <div class="bg-stone-50 rounded-2xl p-5 border border-stone-200">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-white rounded-xl p-4 border border-stone-100 text-center">
+                            <div class="text-3xl font-bold text-stone-900 tracking-tight">10</div>
+                            <div class="text-[9px] font-bold text-stone-400 tracking-wider uppercase mt-1">Códigos</div>
+                        </div>
+                        <div class="bg-white rounded-xl p-4 border border-stone-100 text-center">
+                            <div class="text-3xl font-bold text-ws tracking-tight">1,084</div>
+                            <div class="text-[9px] font-bold text-stone-400 tracking-wider uppercase mt-1">Unidades</div>
+                        </div>
+                        <div class="bg-white rounded-xl p-4 border border-stone-100 text-center">
+                            <div class="text-3xl font-bold text-accent tracking-tight">2</div>
+                            <div class="text-[9px] font-bold text-stone-400 tracking-wider uppercase mt-1">Motores</div>
+                        </div>
+                        <div class="bg-white rounded-xl p-4 border border-stone-100 text-center">
+                            <div class="text-3xl font-bold text-stone-900 tracking-tight">$10</div>
+                            <div class="text-[9px] font-bold text-stone-400 tracking-wider uppercase mt-1">Desde USD</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- TABS -->
-<section class="sticky top-12 z-40 no-print border-b border-white/5" style="backdrop-filter:blur(14px);background:rgba(10,10,10,.92);">
-    <div class="max-w-7xl mx-auto px-4 md:px-6">
-        <div class="flex items-center gap-0.5 overflow-x-auto">
-            <button onclick="filterByMotor('all')" class="tab-btn active flex items-center gap-1.5 px-3 md:px-4 py-2.5 text-[11px] font-bold tracking-wide uppercase text-gray-400 rounded-t-lg whitespace-nowrap" data-motor="all">
-                Todos <span class="text-[9px] bg-white/10 px-1.5 py-px rounded ml-0.5">10</span>
-            </button>
-            <button onclick="filterByMotor('4D32')" class="tab-btn flex items-center gap-1.5 px-3 md:px-4 py-2.5 text-[11px] font-bold tracking-wide uppercase text-gray-400 rounded-t-lg whitespace-nowrap" data-motor="4D32">
-                4D30/4D32 <span class="text-[9px] bg-white/10 px-1.5 py-px rounded ml-0.5">9</span>
-            </button>
-            <button onclick="filterByMotor('4M40')" class="tab-btn flex items-center gap-1.5 px-3 md:px-4 py-2.5 text-[11px] font-bold tracking-wide uppercase text-gray-400 rounded-t-lg whitespace-nowrap" data-motor="4M40">
-                4M40 <span class="text-[9px] bg-white/10 px-1.5 py-px rounded ml-0.5">1</span>
-            </button>
+<!-- FILTROS -->
+<section class="sticky top-12 z-40 bg-white/95 no-print" style="backdrop-filter:blur(12px);border-bottom:1px solid #e7e5e4;">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 py-2.5 flex items-center gap-3 overflow-x-auto">
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+            <button onclick="filterM('all')" class="motor-chip active text-[10px] font-bold tracking-wider uppercase px-3 py-1.5 rounded-full border border-stone-200" data-m="all">Todos</button>
+            <button onclick="filterM('4D32')" class="motor-chip text-[10px] font-bold tracking-wider uppercase px-3 py-1.5 rounded-full border border-stone-200 text-stone-500" data-m="4D32">4D30/32</button>
+            <button onclick="filterM('4M40')" class="motor-chip text-[10px] font-bold tracking-wider uppercase px-3 py-1.5 rounded-full border border-stone-200 text-stone-500" data-m="4M40">4M40</button>
         </div>
+        <div class="w-px h-5 bg-stone-200 flex-shrink-0 hidden sm:block"></div>
+        <div class="search-box flex items-center gap-2 bg-stone-50 border border-stone-200 rounded-full px-3 py-1.5 flex-1 max-w-xs">
+            <span class="iconify text-stone-400 text-sm" data-icon="mdi:magnify"></span>
+            <input type="text" id="sInput" placeholder="Buscar pieza..." oninput="doFilter()"
+                class="bg-transparent text-xs text-stone-700 placeholder-stone-400 focus:outline-none w-full">
+        </div>
+        <span id="rCount" class="text-[10px] text-stone-400 font-medium flex-shrink-0">10 piezas</span>
     </div>
 </section>
 
 <!-- CATÁLOGO -->
-<section class="py-4 md:py-5">
-    <div class="max-w-7xl mx-auto px-4 md:px-6">
-        <p class="text-gray-600 text-[10px] mb-3"><span id="resultCount" class="text-white font-bold">10</span> piezas</p>
-        <div id="partsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5"></div>
-        <div id="noResults" class="hidden text-center py-16">
-            <span class="iconify text-gray-800 text-4xl mx-auto mb-2 block" data-icon="mdi:magnify-close"></span>
-            <p class="text-gray-500 text-xs">Sin resultados</p>
+<section class="py-6 md:py-8 bg-stone-50" id="catalogo">
+    <div class="max-w-6xl mx-auto px-4 md:px-6">
+        <div id="grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3"></div>
+        <div id="noR" class="hidden text-center py-16">
+            <span class="iconify text-stone-300 text-4xl mx-auto mb-2 block" data-icon="mdi:magnify-close"></span>
+            <p class="text-stone-400 text-sm">Sin resultados</p>
         </div>
     </div>
 </section>
 
 <!-- TABLA -->
-<section class="py-10 border-t border-white/5">
-    <div class="max-w-7xl mx-auto px-4 md:px-6">
-        <h2 class="text-lg md:text-xl font-black tracking-tight mb-5">Lista <span class="text-mits-red">completa</span></h2>
-        <div class="overflow-x-auto rounded-xl border border-white/8">
+<section class="py-10 md:py-14 bg-white">
+    <div class="max-w-6xl mx-auto px-4 md:px-6">
+        <div class="flex items-center gap-3 mb-6">
+            <div class="w-1 h-6 bg-accent rounded-full"></div>
+            <h2 class="text-xl md:text-2xl font-bold tracking-tight text-stone-900">Lista completa</h2>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-stone-200">
             <table class="w-full text-left">
                 <thead>
-                    <tr class="bg-white/5">
-                        <th class="px-3 py-2 text-[9px] font-bold text-gray-500 tracking-wider uppercase">Motor</th>
-                        <th class="px-3 py-2 text-[9px] font-bold text-gray-500 tracking-wider uppercase">Código</th>
-                        <th class="px-3 py-2 text-[9px] font-bold text-gray-500 tracking-wider uppercase">Descripción</th>
-                        <th class="px-3 py-2 text-[9px] font-bold text-gray-500 tracking-wider uppercase text-center">UM</th>
-                        <th class="px-3 py-2 text-[9px] font-bold text-gray-500 tracking-wider uppercase text-center">Exist.</th>
-                        <th class="px-3 py-2 text-[9px] font-bold text-gray-500 tracking-wider uppercase text-right">USD</th>
-                        <th class="px-3 py-2 w-8"></th>
+                    <tr class="bg-stone-50 border-b border-stone-200">
+                        <th class="px-3 py-2.5 text-[9px] font-bold text-stone-400 tracking-wider uppercase">Motor</th>
+                        <th class="px-3 py-2.5 text-[9px] font-bold text-stone-400 tracking-wider uppercase">Código</th>
+                        <th class="px-3 py-2.5 text-[9px] font-bold text-stone-400 tracking-wider uppercase">Descripción</th>
+                        <th class="px-3 py-2.5 text-[9px] font-bold text-stone-400 tracking-wider uppercase text-center">UM</th>
+                        <th class="px-3 py-2.5 text-[9px] font-bold text-stone-400 tracking-wider uppercase text-center">Exist.</th>
+                        <th class="px-3 py-2.5 text-[9px] font-bold text-stone-400 tracking-wider uppercase text-right">USD</th>
+                        <th class="px-3 py-2.5 w-9"></th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-white/5" id="tableBody"></tbody>
+                <tbody class="divide-y divide-stone-100" id="tBody"></tbody>
                 <tfoot>
-                    <tr class="bg-mits-red/8 border-t border-mits-red/20">
-                        <td colspan="4" class="px-3 py-2 text-[11px] font-bold text-gray-300">TOTAL</td>
-                        <td class="px-3 py-2 text-[11px] font-black text-white text-center">1,084</td>
-                        <td class="px-3 py-2 text-[11px] font-black text-mits-red text-right">Desde $10</td>
+                    <tr class="bg-stone-50 border-t-2 border-stone-200">
+                        <td colspan="4" class="px-3 py-2.5 text-[11px] font-bold text-stone-500">TOTAL</td>
+                        <td class="px-3 py-2.5 text-[11px] font-bold text-stone-900 text-center">1,084</td>
+                        <td class="px-3 py-2.5 text-[11px] font-bold text-accent text-right">Desde $10.00</td>
                         <td></td>
                     </tr>
                 </tfoot>
@@ -164,180 +218,215 @@
     </div>
 </section>
 
+<!-- BANNER CTA -->
+<section class="bg-stone-900 py-12 md:py-16">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 text-center">
+        <span class="iconify text-ws text-4xl mb-4 block mx-auto" data-icon="mdi:whatsapp"></span>
+        <h2 class="text-2xl md:text-3xl font-bold text-white tracking-tight mb-3">¿Necesitas cotizar?</h2>
+        <p class="text-stone-400 text-sm max-w-md mx-auto mb-6">Escríbenos al WhatsApp con los códigos de las piezas que necesitas. Respondemos rápido.</p>
+        <a href="https://wa.me/5352791890?text=Hola%2C%20necesito%20cotizar%20piezas%20Mitsubishi" target="_blank"
+            class="ws-btn-main inline-flex items-center gap-2 bg-ws text-white text-sm font-bold px-8 py-3 rounded-full">
+            <span class="iconify text-lg" data-icon="mdi:whatsapp"></span>
+            +53 5279 1890
+        </a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-stone-950 py-6 text-center">
+    <p class="text-stone-600 text-[10px]">Precios en USD · Stock sujeto a disponibilidad · © 2025</p>
+</footer>
+
 <!-- MODAL -->
-<div id="detailModal" class="fixed inset-0 z-[60] hidden no-print">
-    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeDetail()"></div>
-    <div class="absolute inset-2 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-full md:max-w-md bg-gray-900 rounded-2xl border border-white/10 overflow-y-auto max-h-[90vh]" style="box-shadow:0 30px 60px -15px rgba(0,0,0,.5);" onclick="event.stopPropagation()">
-        <div id="detailContent"></div>
+<div id="modal" class="modal-bg fixed inset-0 z-[60] no-print">
+    <div class="absolute inset-0 bg-black/40" style="backdrop-filter:blur(4px)" onclick="closeM()"></div>
+    <div class="modal-box absolute inset-3 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-full md:max-w-sm bg-white rounded-2xl overflow-y-auto max-h-[92vh] shadow-2xl" onclick="event.stopPropagation()">
+        <div id="mContent"></div>
     </div>
 </div>
 
 <!-- WS FLOAT -->
 <a href="https://wa.me/5352791890?text=Hola%2C%20necesito%20informaci%C3%B3n%20sobre%20piezas%20Mitsubishi" target="_blank"
-    class="ws-float no-print fixed bottom-5 left-5 z-50 w-12 h-12 bg-mits-green rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform">
-    <span class="iconify text-white text-2xl" data-icon="mdi:whatsapp"></span>
+    class="no-print fixed bottom-5 left-5 z-50 flex items-center gap-2 bg-ws hover:bg-wsDark text-white pl-3 pr-4 py-2.5 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105">
+    <span class="iconify text-xl" data-icon="mdi:whatsapp"></span>
+    <span class="text-xs font-bold hidden sm:inline">Consultar</span>
 </a>
 
 <!-- TOAST -->
-<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] bg-gray-900 border border-white/10 text-white px-4 py-2.5 rounded-lg flex items-center gap-2 shadow-2xl translate-y-16 opacity-0 transition-all duration-300 no-print pointer-events-none">
-    <span id="toastIcon" class="iconify text-green-400 text-base" data-icon="mdi:check-circle"></span>
-    <span id="toastMsg" class="text-xs font-medium"></span>
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] bg-stone-900 text-white px-4 py-2.5 rounded-full flex items-center gap-2 shadow-xl translate-y-16 opacity-0 transition-all duration-300 no-print pointer-events-none text-xs font-medium">
+    <span id="tIcon" class="iconify text-ws text-sm" data-icon="mdi:check-circle"></span>
+    <span id="tMsg"></span>
 </div>
 
 <script>
-const parts=[
-{motor:'4D32',code:'MD 999250',desc:'Metal Biela 4D30/32 STD',um:'JGO',stock:46,price:20,size:'STD',icon:'mdi:cog-transfer',cat:'biela',color:'#E60012'},
-{motor:'4D32',code:'MD 999250.50',desc:'Metal Biela 4D30/32 0.50',um:'JGO',stock:46,price:20,size:'0.50',icon:'mdi:cog-transfer',cat:'biela',color:'#E60012'},
-{motor:'4D32',code:'ME 011604 SF',desc:'Camisas Mitsubishi 4D32',um:'JGO',stock:32,price:90,size:'STD',icon:'mdi:pipe',cat:'camisa',color:'#f59e0b'},
-{motor:'4D32',code:'ME 997318',desc:'Aros Mitsubishi 4D32 STD',um:'JGO',stock:207,price:35,size:'STD',icon:'mdi:ring',cat:'aros',color:'#22c55e'},
-{motor:'4D32',code:'ME 997318.50',desc:'Aros Mitsubishi 4D32 0.50',um:'JGO',stock:205,price:35,size:'0.50',icon:'mdi:ring',cat:'aros',color:'#22c55e'},
-{motor:'4D32',code:'ME 999384',desc:'Metal Bancada 4D30/32 STD',um:'JGO',stock:37,price:20,size:'STD',icon:'mdi:cog-transfer-bottom',cat:'bancada',color:'#f59e0b'},
-{motor:'4D32',code:'ME 999384.50',desc:'Metal Bancada 4D30/32 0.50',um:'JGO',stock:36,price:20,size:'0.50',icon:'mdi:cog-transfer-bottom',cat:'bancada',color:'#f59e0b'},
-{motor:'4D32',code:'ME012174',desc:'Pistón Mitsubishi 4D32 STD',um:'JGO',stock:84,price:120,size:'STD',icon:'mdi:piston',cat:'piston',color:'#E60012',pop:1},
-{motor:'4D32',code:'ME0121740.50',desc:'Pistón Mitsubishi 4D32 0.50',um:'JGO',stock:88,price:120,size:'0.50',icon:'mdi:piston',cat:'piston',color:'#E60012',pop:1},
-{motor:'4M40',code:'ME 201632',desc:'Bujía Precalentamiento 4M40 PM165 11V',um:'UNO',stock:423,price:10,size:'',icon:'mdi:flash',cat:'bujia',color:'#3b82f6',hl:1}
+const P=[
+{m:'4D32',c:'MD 999250',d:'Metal Biela 4D30/32 STD',u:'JGO',s:46,p:20,sz:'STD',i:'mdi:cog-transfer',cat:'biela'},
+{m:'4D32',c:'MD 999250.50',d:'Metal Biela 4D30/32 0.50',u:'JGO',s:46,p:20,sz:'0.50',i:'mdi:cog-transfer',cat:'biela'},
+{m:'4D32',c:'ME 011604 SF',d:'Camisas Mitsubishi 4D32',u:'JGO',s:32,p:90,sz:'STD',i:'mdi:pipe',cat:'camisa'},
+{m:'4D32',c:'ME 997318',d:'Aros Mitsubishi 4D32 STD',u:'JGO',s:207,p:35,sz:'STD',i:'mdi:ring',cat:'aros'},
+{m:'4D32',c:'ME 997318.50',d:'Aros Mitsubishi 4D32 0.50',u:'JGO',s:205,p:35,sz:'0.50',i:'mdi:ring',cat:'aros'},
+{m:'4D32',c:'ME 999384',d:'Metal Bancada 4D30/32 STD',u:'JGO',s:37,p:20,sz:'STD',i:'mdi:cog-transfer-bottom',cat:'bancada'},
+{m:'4D32',c:'ME 999384.50',d:'Metal Bancada 4D30/32 0.50',u:'JGO',s:36,p:20,sz:'0.50',i:'mdi:cog-transfer-bottom',cat:'bancada'},
+{m:'4D32',c:'ME012174',d:'Pistón Mitsubishi 4D32 STD',u:'JGO',s:84,p:120,sz:'STD',i:'mdi:piston',cat:'piston',pop:1},
+{m:'4D32',c:'ME0121740.50',d:'Pistón Mitsubishi 4D32 0.50',u:'JGO',s:88,p:120,sz:'0.50',i:'mdi:piston',cat:'piston',pop:1},
+{m:'4M40',c:'ME 201632',d:'Bujía Precalentamiento 4M40 PM165 11V',u:'UNO',s:423,p:10,sz:'',i:'mdi:flash',cat:'bujia',hl:1}
 ];
-
-const WS='5352791890';
+const W='5352791890';
 let cM='all',cS='';
 
-function wsL(p,q=1){return`https://wa.me/${WS}?text=${encodeURIComponent(`Hola, necesito cotizar:\n\n• ${p.desc}\n  Código: ${p.code}\n  Motor: ${p.motor}\n  Cantidad: ${q} ${p.um}\n  Precio: $${p.price.toFixed(2)} USD c/u\n\nGracias.`)}`;}
-function sI(s){return s>150?{c:'#22c55e',l:'Alto'}:s>50?{c:'#f59e0b',l:'Medio'}:{c:'#E60012',l:'Bajo'};}
+function wL(p,q=1){return`https://wa.me/${W}?text=${encodeURIComponent(`Hola, necesito cotizar:\n\n• ${p.d}\n  Código: ${p.c}\n  Motor: ${p.m}\n  Cantidad: ${q} ${p.u}\n  Precio: $${p.p.toFixed(2)} USD c/u\n\nGracias.`)}`;}
+function sI(s){return s>150?{c:'#22c55e',l:'Alto'}:s>50?{c:'#f59e0b',l:'Medio'}:{c:'#ef4444',l:'Bajo'};}
+function catLabel(c){return{biela:'Metales de Biela',bancada:'Metales de Bancada',piston:'Pistones',aros:'Aros',camisa:'Camisas',bujia:'Bujías'}[c]||c;}
 
 function render(){
-    const g=document.getElementById('partsGrid'),nr=document.getElementById('noResults'),rc=document.getElementById('resultCount');
-    let f=parts.filter(p=>{
-        const mM=cM==='all'||p.motor===cM;
-        const mS=!cS||p.code.toLowerCase().includes(cS)||p.desc.toLowerCase().includes(cS)||p.motor.toLowerCase().includes(cS)||p.cat.includes(cS);
-        return mM&&mS;
-    });
-    rc.textContent=f.length;
+    const g=document.getElementById('grid'),nr=document.getElementById('noR'),rc=document.getElementById('rCount');
+    let f=P.filter(p=>{const a=cM==='all'||p.m===cM;const b=!cS||p.c.toLowerCase().includes(cS)||p.d.toLowerCase().includes(cS)||p.m.toLowerCase().includes(cS)||p.cat.includes(cS);return a&&b;});
+    rc.textContent=f.length+' piezas';
     if(!f.length){g.innerHTML='';nr.classList.remove('hidden');return;}
     nr.classList.add('hidden');
-    g.innerHTML=f.map((p,i)=>{
-        const si=sI(p.stock),pct=Math.min(p.stock/423*100,100);
-        const mb=p.motor==='4D32'?'m4d':'m4m',mt=p.motor==='4D32'?'text-mits-red':'text-blue-400';
+    g.innerHTML=f.map((p,idx)=>{
+        const si=sI(p.s),pct=Math.min(p.s/423*100,100);
         return`
-        <div class="part-card bg-white/[0.03] border border-white/8 rounded-xl overflow-hidden cursor-pointer" style="transition-delay:${i*40}ms" onclick="openD('${p.code}')">
-            <div class="relative h-16 flex items-center justify-center" style="background:linear-gradient(135deg,${p.color}08,${p.color}03);">
-                ${p.hl?'<div class="absolute top-1.5 left-1.5 bg-mits-green text-white text-[7px] font-bold tracking-wider uppercase px-1.5 py-px rounded-full flex items-center gap-0.5"><span class="iconify text-[8px]" data-icon="mdi:star"></span>MÁS VENDIDA</div>':''}
-                ${p.pop?'<div class="absolute top-1.5 left-1.5 bg-mits-red text-white text-[7px] font-bold tracking-wider uppercase px-1.5 py-px rounded-full">POPULAR</div>':''}
-                <div class="absolute top-1.5 right-1.5 ${mb} ${mt} text-[8px] font-bold px-1.5 py-px rounded">${p.motor}</div>
-                <div class="cicon w-9 h-9 ${mb} rounded-lg flex items-center justify-center">
-                    <span class="iconify ${mt} text-lg" data-icon="${p.icon}"></span>
+        <div class="part-card card bg-white rounded-xl overflow-hidden cursor-pointer" style="transition-delay:${idx*35}ms" onclick="openM('${p.c}')">
+            <div class="px-3 pt-3 pb-1 flex items-start justify-between">
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-1 mb-0.5">
+                        <span class="text-[8px] font-bold ${p.m==='4D32'?'bg-orange-50 text-accent':'bg-blue-50 text-blue-500'} px-1.5 py-px rounded">${p.m}</span>
+                        ${p.pop?'<span class="text-[7px] font-bold bg-red-50 text-red-500 px-1.5 py-px rounded">POP</span>':''}
+                        ${p.hl?'<span class="text-[7px] font-bold bg-green-50 text-green-600 px-1.5 py-px rounded">TOP</span>':''}
+                    </div>
+                    <div class="card-code text-[10px] font-mono font-semibold text-stone-400 truncate">${p.c}</div>
+                </div>
+                <div class="w-8 h-8 rounded-lg bg-stone-50 flex items-center justify-center flex-shrink-0 ml-2">
+                    <span class="iconify text-stone-400 text-base" data-icon="${p.i}"></span>
                 </div>
             </div>
-            <div class="p-2.5">
-                <div class="text-[8px] font-bold text-gray-600 tracking-wider font-mono mb-0.5 truncate">${p.code}</div>
-                <h3 class="text-[11px] font-bold text-white leading-snug mb-1.5 truncate" title="${p.desc}">${p.desc}</h3>
-                <div class="flex gap-1 mb-1.5">
-                    ${p.size?`<span class="text-[7px] font-bold ${p.size==='STD'?'bg-green-500/10 text-green-400':'bg-amber-500/10 text-amber-400'} px-1.5 py-px rounded">${p.size}</span>`:''}
-                    <span class="text-[7px] font-bold bg-white/5 text-gray-500 px-1.5 py-px rounded">${p.um}</span>
+            <div class="px-3 pb-1">
+                <h3 class="text-[11px] font-bold text-stone-800 leading-snug truncate" title="${p.d}">${p.d}</h3>
+            </div>
+            <div class="px-3 pb-1 flex gap-1">
+                ${p.sz?`<span class="text-[8px] font-bold ${p.sz==='STD'?'bg-green-50 text-green-600':'bg-amber-50 text-amber-600'} px-1.5 py-px rounded">${p.sz}</span>`:''}
+                <span class="text-[8px] font-bold bg-stone-100 text-stone-500 px-1.5 py-px rounded">${p.u}</span>
+            </div>
+            <div class="px-3 pb-2">
+                <div class="flex items-center gap-1.5 mb-0.5">
+                    <div class="flex-1 h-1 bg-stone-100 rounded-full overflow-hidden">
+                        <div class="sf h-full rounded-full" style="width:0%;background:${si.c}" data-w="${pct}%"></div>
+                    </div>
+                    <span class="text-[9px] font-bold" style="color:${si.c}">${p.s}</span>
                 </div>
-                <div class="flex items-center justify-between mb-0.5">
-                    <span class="text-[8px] font-bold text-gray-700">${p.stock}</span>
-                    <span class="text-[7px]" style="color:${si.c}">${si.l}</span>
+            </div>
+            <div class="px-3 py-2.5 border-t border-stone-100 flex items-center justify-between bg-stone-50/50">
+                <div>
+                    <span class="text-base font-bold text-stone-900 tracking-tight">$${p.p.toFixed(2)}</span>
+                    <span class="text-[8px] text-stone-400 ml-0.5">USD</span>
                 </div>
-                <div class="w-full h-1 bg-white/5 rounded-full overflow-hidden mb-2">
-                    <div class="sf h-full rounded-full" style="width:0%;background:${si.c};" data-w="${pct}%"></div>
-                </div>
-                <div class="flex items-center justify-between">
-                    <span class="text-sm font-black text-white leading-none">$${p.price.toFixed(2)}</span>
-                    <a href="${wsL(p)}" target="_blank" onclick="event.stopPropagation()"
-                        class="wsb w-7 h-7 rounded-lg border border-mits-green/40 bg-mits-green/10 text-mits-green flex items-center justify-center">
-                        <span class="iconify text-sm" data-icon="mdi:whatsapp"></span>
-                    </a>
-                </div>
+                <a href="${wL(p)}" target="_blank" onclick="event.stopPropagation()"
+                    class="card-ws w-7 h-7 rounded-lg border border-green-200 bg-green-50 text-green-600 flex items-center justify-center">
+                    <span class="iconify text-sm" data-icon="mdi:whatsapp"></span>
+                </a>
             </div>
         </div>`;
     }).join('');
-    requestAnimationFrame(()=>{
-        document.querySelectorAll('.part-card').forEach((c,i)=>{
-            setTimeout(()=>{c.classList.add('vis');c.querySelectorAll('.sf').forEach(b=>b.style.width=b.dataset.w);},i*40);
-        });
-    });
+    requestAnimationFrame(()=>{document.querySelectorAll('.part-card').forEach((c,i)=>{setTimeout(()=>{c.classList.add('vis');c.querySelectorAll('.sf').forEach(b=>b.style.width=b.dataset.w);},i*35);});});
 }
 
 function renderT(){
-    document.getElementById('tableBody').innerHTML=parts.map(p=>{
-        const si=sI(p.stock),mt=p.motor==='4D32'?'text-mits-red':'text-blue-400',mb=p.motor==='4D32'?'bg-mits-red/15':'bg-blue-500/15';
-        return`<tr class="hover:bg-white/5 transition-colors">
-            <td class="px-3 py-2"><span class="${mb} ${mt} text-[9px] font-bold px-1.5 py-px rounded">${p.motor}</span></td>
-            <td class="px-3 py-2 text-white text-[11px] font-mono">${p.code}</td>
-            <td class="px-3 py-2 text-gray-300 text-[11px]">${p.desc}</td>
-            <td class="px-3 py-2 text-gray-500 text-[11px] text-center">${p.um}</td>
-            <td class="px-3 py-2 text-[11px] font-bold text-center" style="color:${si.c}">${p.stock}</td>
-            <td class="px-3 py-2 text-white text-[11px] font-bold text-right">$${p.price.toFixed(2)}</td>
-            <td class="px-3 py-2 text-center"><a href="${wsL(p)}" target="_blank" class="inline-flex items-center justify-center w-6 h-6 rounded bg-mits-green/10 text-mits-green hover:bg-mits-green hover:text-white transition-all"><span class="iconify text-xs" data-icon="mdi:whatsapp"></span></a></td>
+    document.getElementById('tBody').innerHTML=P.map(p=>{
+        const si=sI(p.s);
+        return`<tr class="hover:bg-stone-50 transition-colors">
+            <td class="px-3 py-2"><span class="text-[9px] font-bold ${p.m==='4D32'?'bg-orange-50 text-accent':'bg-blue-50 text-blue-500'} px-1.5 py-px rounded">${p.m}</span></td>
+            <td class="px-3 py-2 text-[11px] font-mono font-semibold text-stone-700">${p.c}</td>
+            <td class="px-3 py-2 text-[11px] text-stone-600">${p.d}</td>
+            <td class="px-3 py-2 text-[11px] text-stone-500 text-center">${p.u}</td>
+            <td class="px-3 py-2 text-[11px] font-bold text-center" style="color:${si.c}">${p.s}</td>
+            <td class="px-3 py-2 text-[11px] font-bold text-stone-900 text-right">$${p.p.toFixed(2)}</td>
+            <td class="px-3 py-2"><a href="${wL(p)}" target="_blank" class="inline-flex w-6 h-6 rounded-md bg-green-50 text-green-600 hover:bg-green-600 hover:text-white items-center justify-center transition-all"><span class="iconify text-xs" data-icon="mdi:whatsapp"></span></a></td>
         </tr>`;
     }).join('');
 }
 
-function filterByMotor(m){cM=m;document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.motor===m));render();}
-function filterParts(){cS=document.getElementById('searchInput').value.toLowerCase().trim();render();}
-function toggleSearch(){const b=document.getElementById('searchBar');b.classList.toggle('hidden');if(!b.classList.contains('hidden'))document.getElementById('searchInput').focus();else{document.getElementById('searchInput').value='';cS='';render();}}
+function filterM(m){cM=m;document.querySelectorAll('.motor-chip').forEach(b=>{b.classList.toggle('active',b.dataset.m===m);if(b.dataset.m!==m)b.classList.add('text-stone-500');else b.classList.remove('text-stone-500');});render();}
+function doFilter(){cS=document.getElementById('sInput').value.toLowerCase().trim();render();}
 
-function openD(code){
-    const p=parts.find(x=>x.code===code);if(!p)return;
-    const si=sI(p.stock),pct=Math.min(p.stock/423*100,100);
-    const mb=p.motor==='4D32'?'m4d':'m4m',mt=p.motor==='4D32'?'text-mits-red':'text-blue-400';
-    const rel=parts.filter(r=>r.cat===p.cat&&r.code!==p.code);
-    const catN={biela:'Metales de Biela',bancada:'Metales de Bancada',piston:'Pistones',aros:'Aros',camisa:'Camisas',bujia:'Bujías'}[p.cat]||p.cat;
-    document.getElementById('detailContent').innerHTML=`
-        <div class="relative h-28 flex items-center justify-center" style="background:linear-gradient(135deg,${p.color}12,${p.color}04);">
-            <button onclick="closeDetail()" class="absolute top-2.5 right-2.5 w-7 h-7 rounded-md bg-black/30 flex items-center justify-center hover:bg-black/50 transition-colors z-10"><span class="iconify text-white text-sm" data-icon="mdi:close"></span></button>
-            <div class="w-16 h-16 ${mb} rounded-xl flex items-center justify-center"><span class="iconify ${mt} text-3xl" data-icon="${p.icon}"></span></div>
+function openM(code){
+    const p=P.find(x=>x.c===code);if(!p)return;
+    const si=sI(p.s),pct=Math.min(p.s/423*100,100);
+    const rel=P.filter(r=>r.cat===p.cat&&r.c!==p.c);
+    document.getElementById('mContent').innerHTML=`
+        <div class="relative bg-stone-50 px-5 pt-5 pb-4 border-b border-stone-100">
+            <button onclick="closeM()" class="absolute top-3 right-3 w-7 h-7 rounded-md bg-white border border-stone-200 flex items-center justify-center hover:bg-stone-100 transition-colors">
+                <span class="iconify text-stone-500 text-sm" data-icon="mdi:close"></span>
+            </button>
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-white rounded-xl border border-stone-200 flex items-center justify-center">
+                    <span class="iconify text-stone-600 text-2xl" data-icon="${p.i}"></span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5 mb-0.5">
+                        <span class="text-[9px] font-bold ${p.m==='4D32'?'bg-orange-50 text-accent':'bg-blue-50 text-blue-500'} px-1.5 py-px rounded">${p.m}</span>
+                        ${p.sz?`<span class="text-[9px] font-bold ${p.sz==='STD'?'bg-green-50 text-green-600':'bg-amber-50 text-amber-600'} px-1.5 py-px rounded">${p.sz}</span>`:''}
+                    </div>
+                    <h2 class="text-sm font-bold text-stone-900 leading-snug">${p.d}</h2>
+                    <div class="text-[10px] font-mono text-stone-400 mt-0.5">${p.c}</div>
+                </div>
+            </div>
         </div>
         <div class="p-5">
-            <div class="flex items-center gap-1.5 mb-1.5">
-                <span class="${mb} ${mt} text-[9px] font-bold px-1.5 py-px rounded">${p.motor}</span>
-                ${p.size?`<span class="text-[9px] font-bold ${p.size==='STD'?'bg-green-500/10 text-green-400':'bg-amber-500/10 text-amber-400'} px-1.5 py-px rounded">${p.size}</span>`:''}
-                ${p.pop?'<span class="text-[9px] font-bold bg-mits-red/20 text-mits-red px-1.5 py-px rounded">POPULAR</span>':''}
-            </div>
-            <div class="text-[11px] font-bold text-gray-500 font-mono mb-1">${p.code}</div>
-            <h2 class="text-base font-black text-white leading-snug mb-4">${p.desc}</h2>
             <div class="grid grid-cols-3 gap-2 mb-4">
-                <div class="bg-white/5 rounded-lg p-2.5 text-center"><div class="text-[8px] font-bold text-gray-600 uppercase tracking-wider mb-0.5">Precio</div><div class="text-sm font-black text-white">$${p.price.toFixed(2)}</div><div class="text-[8px] text-gray-600">USD/${p.um}</div></div>
-                <div class="bg-white/5 rounded-lg p-2.5 text-center"><div class="text-[8px] font-bold text-gray-600 uppercase tracking-wider mb-0.5">Stock</div><div class="text-sm font-black" style="color:${si.c}">${p.stock}</div><div class="text-[8px]" style="color:${si.c}">${si.l}</div></div>
-                <div class="bg-white/5 rounded-lg p-2.5 text-center"><div class="text-[8px] font-bold text-gray-600 uppercase tracking-wider mb-0.5">Unidad</div><div class="text-sm font-black text-white">${p.um}</div><div class="text-[8px] text-gray-600">${p.size||'—'}</div></div>
+                <div class="bg-stone-50 rounded-xl p-3 text-center border border-stone-100">
+                    <div class="text-lg font-bold text-stone-900 tracking-tight">$${p.p.toFixed(2)}</div>
+                    <div class="text-[8px] font-bold text-stone-400 uppercase tracking-wider">USD / ${p.u}</div>
+                </div>
+                <div class="bg-stone-50 rounded-xl p-3 text-center border border-stone-100">
+                    <div class="text-lg font-bold tracking-tight" style="color:${si.c}">${p.s}</div>
+                    <div class="text-[8px] font-bold uppercase tracking-wider" style="color:${si.c}">${si.l}</div>
+                </div>
+                <div class="bg-stone-50 rounded-xl p-3 text-center border border-stone-100">
+                    <div class="text-lg font-bold text-stone-900">${p.u}</div>
+                    <div class="text-[8px] font-bold text-stone-400 uppercase tracking-wider">${p.sz||'—'}</div>
+                </div>
             </div>
             <div class="mb-4">
-                <div class="flex justify-between text-[9px] font-bold mb-1"><span class="text-gray-600 uppercase tracking-wider">Disponibilidad</span><span style="color:${si.c}">${si.l}</span></div>
-                <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:${pct}%;background:${si.c};transition:width .8s ease;"></div></div>
+                <div class="flex justify-between text-[9px] font-bold text-stone-400 uppercase tracking-wider mb-1"><span>Disponibilidad</span><span style="color:${si.c}">${si.l}</span></div>
+                <div class="w-full h-1.5 bg-stone-100 rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:${pct}%;background:${si.c};transition:width .8s ease"></div></div>
             </div>
             <div class="flex items-center gap-2 mb-4">
-                <span class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Cantidad:</span>
-                <div class="flex items-center bg-white/5 rounded-lg border border-white/10 overflow-hidden">
-                    <button onclick="cQ(-1)" class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/5 transition-colors text-sm">−</button>
-                    <input type="number" id="mQ" value="1" min="1" max="${p.stock}" class="w-10 h-8 text-center bg-transparent text-white font-bold text-xs border-x border-white/10 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
-                    <button onclick="cQ(1)" class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/5 transition-colors text-sm">+</button>
+                <span class="text-[10px] font-bold text-stone-400 uppercase tracking-wider">Cant:</span>
+                <div class="flex items-center bg-stone-50 rounded-lg border border-stone-200 overflow-hidden">
+                    <button onclick="cQ(-1)" class="w-8 h-8 flex items-center justify-center text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors font-bold text-sm">−</button>
+                    <input type="number" id="mQ" value="1" min="1" max="${p.s}" class="w-10 h-8 text-center bg-transparent text-stone-900 font-bold text-xs border-x border-stone-200 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
+                    <button onclick="cQ(1)" class="w-8 h-8 flex items-center justify-center text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors font-bold text-sm">+</button>
                 </div>
-                <span class="text-[10px] text-gray-600">/ ${p.stock}</span>
             </div>
-            <a id="dWs" href="${wsL(p)}" target="_blank" class="w-full bg-mits-green hover:bg-green-600 text-white text-xs font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition-colors mb-2">
-                <span class="iconify text-lg" data-icon="mdi:whatsapp"></span>Consultar por WhatsApp
+            <a id="dW" href="${wL(p)}" target="_blank" class="ws-btn-main w-full bg-ws text-white text-xs font-bold py-3 rounded-xl flex items-center justify-center gap-2 mb-2">
+                <span class="iconify text-base" data-icon="mdi:whatsapp"></span>Consultar por WhatsApp
             </a>
             <div class="flex gap-1.5 mb-4">
-                <button onclick="cpC('${p.code}')" class="flex-1 bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white text-[10px] font-medium py-2 rounded-lg flex items-center justify-center gap-1 transition-all"><span class="iconify text-xs" data-icon="mdi:content-copy"></span>Copiar código</button>
-                <button onclick="wsCat('${p.cat}')" class="flex-1 bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white text-[10px] font-medium py-2 rounded-lg flex items-center justify-center gap-1 transition-all"><span class="iconify text-xs" data-icon="mdi:cube-group"></span>Tipo completo</button>
+                <button onclick="cpC('${p.c}')" class="flex-1 bg-stone-100 hover:bg-stone-200 text-stone-600 text-[10px] font-semibold py-2 rounded-lg flex items-center justify-center gap-1 transition-colors"><span class="iconify text-xs" data-icon="mdi:content-copy"></span>Copiar código</button>
+                <button onclick="wsCat('${p.cat}')" class="flex-1 bg-stone-100 hover:bg-stone-200 text-stone-600 text-[10px] font-semibold py-2 rounded-lg flex items-center justify-center gap-1 transition-colors"><span class="iconify text-xs" data-icon="mdi:cube-group"></span>Tipo completo</button>
             </div>
-            ${rel.length?`<div class="border-t border-white/8 pt-4"><div class="text-[9px] font-bold text-gray-600 uppercase tracking-wider mb-2">Relacionados</div><div class="space-y-1.5">${rel.map(r=>`
-                <a href="${wsL(r)}" target="_blank" class="flex items-center gap-2 bg-white/[0.02] rounded-lg p-2 hover:bg-white/5 transition-colors group/r">
-                    <div class="w-7 h-7 ${r.motor==='4D32'?'m4d':'m4m'} rounded-md flex items-center justify-center flex-shrink-0"><span class="iconify ${r.motor==='4D32'?'text-mits-red':'text-blue-400'} text-sm" data-icon="${r.icon}"></span></div>
-                    <div class="flex-1 min-w-0"><div class="text-[11px] font-semibold text-white truncate group-hover/r:text-mits-green transition-colors">${r.desc}</div><div class="text-[9px] text-gray-600 font-mono">${r.code}</div></div>
-                    <div class="text-right flex-shrink-0"><div class="text-xs font-black text-white">$${r.price.toFixed(2)}</div><span class="iconify text-mits-green text-xs" data-icon="mdi:whatsapp"></span></div>
-                </a>`).join('')}</div></div>`:''}
+            ${rel.length?`
+            <div class="border-t border-stone-100 pt-4">
+                <div class="text-[9px] font-bold text-stone-400 uppercase tracking-wider mb-2">Relacionados — ${catLabel(p.cat)}</div>
+                <div class="space-y-1.5">${rel.map(r=>`
+                    <a href="${wL(r)}" target="_blank" class="flex items-center gap-2 bg-stone-50 rounded-lg p-2 hover:bg-orange-50 transition-colors group/r border border-stone-100 hover:border-orange-200">
+                        <span class="iconify text-stone-400 text-sm group-hover/r:text-accent transition-colors" data-icon="${r.i}"></span>
+                        <div class="flex-1 min-w-0"><div class="text-[11px] font-semibold text-stone-700 truncate">${r.d}</div><div class="text-[9px] text-stone-400 font-mono">${r.c}</div></div>
+                        <div class="text-xs font-bold text-stone-900">$${r.p.toFixed(2)}</div>
+                    </a>`).join('')}</div>
+            </div>`:''}
         </div>`;
-    document.getElementById('detailModal').classList.remove('hidden');
+    document.getElementById('modal').classList.add('open');
     document.body.style.overflow='hidden';
 }
-function closeDetail(){document.getElementById('detailModal').classList.add('hidden');document.body.style.overflow='';}
-function cQ(d){const i=document.getElementById('mQ');let v=parseInt(i.value)+d;v=Math.max(1,Math.min(v,parseInt(i.max)));i.value=v;const ce=document.querySelector('#detailContent .font-mono');if(!ce)return;const p=parts.find(x=>x.code===ce.textContent.trim());if(p)document.getElementById('dWs').href=wsL(p,v);}
-document.addEventListener('input',e=>{if(e.target.id==='mQ'){const ce=document.querySelector('#detailContent .font-mono');if(!ce)return;const p=parts.find(x=>x.code===ce.textContent.trim());if(p){const q=parseInt(e.target.value)||1;document.getElementById('dWs').href=wsL(p,q);}}});
-function wsCat(cat){const g=parts.filter(p=>p.cat===cat);const n={biela:'Metales de Biela',bancada:'Metales de Bancada',piston:'Pistones',aros:'Aros',camisa:'Camisas',bujia:'Bujías'}[cat]||cat;let m=`Hola, necesito cotizar el grupo completo de ${n}:\n\n`;g.forEach(p=>{m+=`• ${p.desc}\n  Código: ${p.code} · $${p.price.toFixed(2)} USD/${p.um} · Stock: ${p.stock}\n\n`;});m+=`Motor: ${g[0].motor}\nGracias.`;window.open(`https://wa.me/${WS}?text=${encodeURIComponent(m)}`,'_blank');}
-function cpC(c){navigator.clipboard.writeText(c).then(()=>showT(`"${c}" copiado`,'mdi:content-copy','#3b82f6')).catch(()=>{const t=document.createElement('textarea');t.value=c;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);showT(`"${c}" copiado`,'mdi:content-copy','#3b82f6');});}
-function showT(m,ic='mdi:check-circle',c='#22c55e'){const t=document.getElementById('toast');document.getElementById('toastMsg').textContent=m;const ti=document.getElementById('toastIcon');ti.dataset.icon=ic;ti.style.color=c;t.style.transform='translateX(-50%) translateY(0)';t.style.opacity='1';clearTimeout(window._t);window._t=setTimeout(()=>{t.style.transform='translateX(-50%) translateY(16px)';t.style.opacity='0';},2000);}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail();});
+function closeM(){document.getElementById('modal').classList.remove('open');document.body.style.overflow='';}
+function cQ(d){const i=document.getElementById('mQ');let v=parseInt(i.value)+d;v=Math.max(1,Math.min(v,parseInt(i.max)));i.value=v;const ce=document.querySelector('#mContent .font-mono');if(!ce)return;const p=P.find(x=>x.c===ce.textContent.trim());if(p)document.getElementById('dW').href=wL(p,v);}
+document.addEventListener('input',e=>{if(e.target.id==='mQ'){const ce=document.querySelector('#mContent .font-mono');if(!ce)return;const p=P.find(x=>x.c===ce.textContent.trim());if(p){document.getElementById('dW').href=wL(p,parseInt(e.target.value)||1);}}});
+function wsCat(cat){const g=P.filter(p=>p.cat===cat);let m=`Hola, necesito cotizar el grupo de ${catLabel(cat)}:\n\n`;g.forEach(p=>{m+=`• ${p.d}\n  Código: ${p.c} · $${p.p.toFixed(2)} USD/${p.u} · Stock: ${p.s}\n\n`;});m+=`Motor: ${g[0].m}\nGracias.`;window.open(`https://wa.me/${W}?text=${encodeURIComponent(m)}`,'_blank');}
+function cpC(c){navigator.clipboard.writeText(c).then(()=>toast(`"${c}" copiado`,'mdi:content-copy','#3b82f6')).catch(()=>{const t=document.createElement('textarea');t.value=c;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);toast(`"${c}" copiado`,'mdi:content-copy','#3b82f6');});}
+function toast(m,ic='mdi:check-circle',c='#25D366'){const t=document.getElementById('toast');document.getElementById('tMsg').textContent=m;const ti=document.getElementById('tIcon');ti.dataset.icon=ic;ti.style.color=c;t.style.transform='translateX(-50%) translateY(0)';t.style.opacity='1';clearTimeout(window._t);window._t=setTimeout(()=>{t.style.transform='translateX(-50%) translateY(16px)';t.style.opacity='0';},2000);}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM();});
 render();renderT();
 </script>
 </body>
